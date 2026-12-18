@@ -1,4 +1,12 @@
 # UML viewer
+
+**Fork of [unclebob/uml-viewer](https://github.com/unclebob/uml-viewer)** with added support for PHP, Drupal and PostgreSQL.
+
+- **PHP and Drupal** — Maps classes, interfaces, traits, enums and hooks. Shows inheritance and dependencies and opens the source of a selected method or function.
+- **PostgreSQL** — Groups tables, views and routines by schema, shows dependencies between schemas and opens each definition in its own file. Scanning works offline.
+
+The installer fetches this fork by default. The [mixed-project example](examples/php-postgresql.policy.edn) shows how to combine both languages in one diagram with metrics from the [Crapper](https://github.com/IlyaKochetov/crapper) and [Mutator](https://github.com/IlyaKochetov/mutator) forks.
+
 ## Abstract
 
 This project displays a project as UML. The UML is *dynamic*. You can click
