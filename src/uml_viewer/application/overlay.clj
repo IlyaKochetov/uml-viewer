@@ -100,7 +100,7 @@
     (str ns-name)))
 
 (defn- normalize-ns
-  "Crapper separates Rust with `::` and every other language with `.`."
+  "Normalize Rust paths. PHP class names retain their namespace separators."
   [s]
   (when s
     (str/replace (str s) #"::" ".")))
@@ -225,8 +225,8 @@
          uncovered (apply + 0 (keep :uncovered (vals mut-fns)))
          sites (apply + 0 (map counted-sites (vals mut-fns)))]
     (cond-> c
-      (seq scores) (assoc :crap (class-crap scores)
-                          :cc (apply + (map :complexity crap-fns)))
+      (seq scores) (assoc :crap (class-crap scores))
+      (seq crap-fns) (assoc :cc (apply + (keep :complexity crap-fns)))
       (seq coverages) (assoc :coverage (pct->ratio
                                          (/ (reduce + coverages) (count coverages))))
       (seq mut-fns) (assoc :killed killed :survived survived :uncovered uncovered

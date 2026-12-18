@@ -51,10 +51,13 @@
   "Source-window identity for a class card. `member-name` may be nil."
   ([model] (member-ident model nil))
   ([model member-name]
-   (cond-> {:ns (:ns model)}
-     (seq (str member-name)) (assoc :name (str member-name))
-     (:lang model) (assoc :lang (:lang model))
-     (:file model) (assoc :file (:file model)))))
+   (let [op (when member-name
+              (some #(when (= (:name %) (str member-name)) %) (get-in model [:class :ops])))
+         file (or (:file op) (:file model))]
+     (cond-> {:ns (:ns model)}
+       (seq (str member-name)) (assoc :name (str member-name))
+       (:lang model) (assoc :lang (:lang model))
+       file (assoc :file file)))))
 
 (defn model
   "Class card for the detail window, or nil if `id` is unknown."

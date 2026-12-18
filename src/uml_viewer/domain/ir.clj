@@ -62,6 +62,7 @@
   (cond-> m
     (contains? x :cc) (assoc :cc (as-cc (:cc x)))
     (contains? x :crap) (assoc :crap (as-crap (:crap x)))
+    (:file x) (assoc :file (str (:file x)))
     (true? (:private x)) (assoc :private true)
     (contains? x :name) (assoc :name (:name x))))
 

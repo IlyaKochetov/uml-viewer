@@ -3,8 +3,10 @@
             [uml-viewer.clojure-language.source-clojure :as clj-source]
             [uml-viewer.domain.log :as log]
             [uml-viewer.go-language.source-go]
+            [uml-viewer.php-language.source-php]
             [uml-viewer.python-language.source-python]
             [uml-viewer.rust-language.source-rust]
+            [uml-viewer.sql-language.source-sql]
             [uml-viewer.typescript-language.source-typescript])
   (:gen-class))
 

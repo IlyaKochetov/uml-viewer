@@ -1,10 +1,10 @@
 #!/bin/zsh
 # Fetch uml-viewer into this project and start it.
-# Install: curl -fsSL https://raw.githubusercontent.com/unclebob/uml-viewer/master/scripts/get-uml-viewer -o get-uml-viewer
+# Install: curl -fsSL https://raw.githubusercontent.com/IlyaKochetov/uml-viewer/master/scripts/get-uml-viewer -o get-uml-viewer
 #          chmod +x get-uml-viewer && ./get-uml-viewer
 set -euo pipefail
 
-repo_url="${UML_VIEWER_REPO_URL:-https://github.com/unclebob/uml-viewer.git}"
+repo_url="${UML_VIEWER_REPO_URL:-https://github.com/IlyaKochetov/uml-viewer.git}"
 ref="${UML_VIEWER_REF:-master}"
 tool_dir=".uml-viewer/uml-viewer"
 quil_ver="4.3.1563"
@@ -53,7 +53,7 @@ ensure_gitignore() {
 fetch_tool() {
   mkdir -p .uml-viewer
   if [[ -d "$tool_dir/.git" ]]; then
-    git -C "$tool_dir" fetch --depth 1 origin "$ref"
+    git -C "$tool_dir" fetch --depth 1 "$repo_url" "$ref"
     git -C "$tool_dir" checkout -q FETCH_HEAD
   else
     rm -rf "$tool_dir"

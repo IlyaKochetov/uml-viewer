@@ -109,3 +109,19 @@
    (if (keyword? lang-or-impl)
      (from-impl (lookup lang-or-impl) ident lang-or-impl)
      (from-impl lang-or-impl ident (or (:lang ident) :clojure)))))
+
+(defn indexed-source
+  "Use the graph reader again at click time, so edits do not stale line numbers."
+  [read-units]
+  (letfn [(position [text {:keys [ns name]}]
+            (some (fn [unit]
+                    (when (or (nil? ns) (= ns (:ns unit)))
+                      (some #(when (= name (:name %)) (:start %)) (:ops unit))))
+                  (read-units text ns)))]
+    (reify LanguageSource
+      (locate [_ ident] (existing-file ident))
+      (extract [_ text ident]
+        (when-let [i (position text ident)] (declaration-line text i)))
+      (start-line [_ text ident]
+        (when-let [i (position text ident)] (line-number text i)))
+      (title [_ ident] (file-title ident)))))

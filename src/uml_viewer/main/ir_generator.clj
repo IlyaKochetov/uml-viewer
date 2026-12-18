@@ -3,8 +3,10 @@
             [uml-viewer.clojure-language.graph-clojure]
             [uml-viewer.go-language.graph-go]
             [uml-viewer.graph :as graph]
+            [uml-viewer.php-language.graph-php]
             [uml-viewer.python-language.graph-python]
             [uml-viewer.rust-language.graph-rust]
+            [uml-viewer.sql-language.graph-sql]
             [uml-viewer.typescript-language.graph-typescript])
   (:gen-class))
 

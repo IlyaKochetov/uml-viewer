@@ -325,6 +325,7 @@
     (:ns c) (assoc :ns (:ns c))
     (:lang c) (assoc :lang (:lang c))
     (:file c) (assoc :file (:file c))
+    (some :file (:ops c)) (assoc :ops (:ops c))
     (:stereotype c) (assoc :stereotype (:stereotype c))
     (:foreign c) (assoc :shape :oval)
     (and hide? (not (:foreign c))) (assoc :hide-members true)))

@@ -1,0 +1,6 @@
+{:title "Drupal and PostgreSQL"
+ :hierarchical true
+ :prefix "Drupal"
+ :sources [{:lang :php :root "web/modules/custom"}
+           {:lang :sql :root "db"}]
+ :out "php-postgresql.edn"}

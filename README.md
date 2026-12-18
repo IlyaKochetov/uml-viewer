@@ -45,6 +45,8 @@ policy, not the IR. See [Policy](#policy).
 
 ## Run
 
+For a mixed project, see [PHP, Drupal and PostgreSQL](#php-drupal-and-postgresql).
+
 Needs Clojure CLI and Java 21+.
 
 From **this repo**:
@@ -57,12 +59,12 @@ clj -M:run examples/uml-viewer.edn
 clj -M:run --help
 ```
 
-From **any Clojure project** you want to view (no local uml-viewer checkout
+From **the project** you want to view (no local uml-viewer checkout
 needed):
 
 ```bash
 cd /path/to/the-project
-curl -fsSL https://raw.githubusercontent.com/unclebob/uml-viewer/master/scripts/get-uml-viewer -o get-uml-viewer
+curl -fsSL https://raw.githubusercontent.com/IlyaKochetov/uml-viewer/master/scripts/get-uml-viewer -o get-uml-viewer
 chmod +x get-uml-viewer
 ./get-uml-viewer               # fetch, write ./uml, start
 ./uml                          # later fresh starts (returns immediately)
@@ -471,6 +473,44 @@ for a module.
 does not contain the command. If Grok is busy, it finishes first, then reads
 the mailbox. If tmux is missing, the button still writes the file and the
 inspector says the session is not attached.
+
+## PHP, Drupal and PostgreSQL
+
+From the project directory, after running the installer above with `--install-only`,
+generate a diagram with the [example policy](examples/php-postgresql.policy.edn).
+Adjust the two roots if the project uses different directories.
+
+```sh
+cp .uml-viewer/uml-viewer/examples/php-postgresql.policy.edn project.policy.edn
+clojure -Sdeps '{:paths [".uml-viewer/uml-viewer/src"]}' -M \
+  -m uml-viewer.main.ir-generator project.policy.edn
+```
+
+This writes `php-postgresql.edn`. The generator only reads source files.
+It needs neither PHP nor a database connection. Run `./uml` to start the
+viewer and its companion as described above.
+
+- **PHP** (`:php`) scans `.php`, `.module`, `.install`, `.inc`, `.theme`,
+  `.profile` and `.engine`. Classes, interfaces, traits and enums get
+  individual nodes. Functions use the PHP namespace or the dotted project
+  path for global hooks. The scanner follows inheritance, interfaces,
+  traits, imported types and explicit construction and static references.
+- **PostgreSQL** (`:sql`, also `:psql` or `:postgresql`) scans `.sql`,
+  `.psql` and `.pgsql`. Tables, views, materialized views, functions
+  and procedures appear under the schema, defaulting to `public`.
+  Standalone queries and DO blocks use the dotted file path and statement
+  number. Explicit references such as `FROM sales.orders` can link schemas.
+  The scanner skips psql commands and does not resolve dynamic SQL or
+  database search paths.
+- Click a member to open its declaration, even when the schema spans files.
+  Overloads share a metric name, so use distinct names when you need
+  separate scores. The first matching declaration is used for navigation.
+
+Use [Crapper](https://github.com/IlyaKochetov/crapper) and
+[Mutator](https://github.com/IlyaKochetov/mutator) from the same project
+root. PHP class names retain their backslashes in `:ns`. PostgreSQL
+shows complexity and any available mutation counts. Crapper leaves SQL
+coverage and CRAP unset. The viewer keeps its usual colors for missing metrics.
 
 ## Language graphs
 
